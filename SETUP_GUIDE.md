@@ -1,10 +1,10 @@
-# Quick Start Guide for IntelliChat Admin Dashboard
+# Quick Start Guide for IntelliChat
 
 ## Step-by-Step Setup Instructions
 
-### 1. Navigate to the admin-intellichat folder
+### 1. Navigate to the project folder
 ```bash
-cd c:\Users\gerry\admin-intellichat
+cd IntelliChat
 ```
 
 ### 2. Create and activate a virtual environment (recommended)
@@ -18,7 +18,8 @@ venv\Scripts\activate  # On Windows
 pip install -r requirements.txt
 ```
 
-### 4. Run database migrations
+### 4. Configure `.env` and run database migrations
+Create a `.env` file in the project root with at least your Cloudinary credentials (see **Environment Variables** below—Cloudinary is required at runtime outside tests), then run:
 ```bash
 python manage.py migrate
 ```
@@ -40,10 +41,12 @@ This will populate the dashboard with sample metrics and data.
 python manage.py runserver
 ```
 
-### 8. Access the dashboard
+### 8. Access the application
 Open your browser and go to:
-- **Dashboard**: http://127.0.0.1:8000/
-- **Admin Panel**: http://127.0.0.1:8000/admin/ (if you created a superuser)
+- **Landing Page**: http://127.0.0.1:8000/
+- **Chatbot**: http://127.0.0.1:8000/chatbot/
+- **Admin Dashboard**: http://127.0.0.1:8000/dashboard/
+- **Django Admin Panel**: http://127.0.0.1:8000/admin/ (if you created a superuser)
 
 ## Project Features Included
 
@@ -61,10 +64,12 @@ Open your browser and go to:
 ## Key Files
 
 ### Backend
-- `admin_intellichat/settings.py` - Django configuration
-- `admin_intellichat/urls.py` - Main URL routing
-- `dashboard/models.py` - Database models
-- `dashboard/views.py` - View logic and API endpoints
+- `intellichat/settings.py` - Django configuration
+- `intellichat/urls.py` - Root URL routing
+- `landing/views.py` - Landing page views
+- `chatbot/views.py` - Chatbot and student auth views
+- `dashboard/models.py` - Dashboard database models
+- `dashboard/views.py` - Dashboard view logic and API endpoints
 
 ### Frontend
 - `templates/dashboard/index.html` - Main dashboard page
@@ -85,12 +90,12 @@ Open your browser and go to:
 
 ### Get Chart Data
 ```bash
-curl http://127.0.0.1:8000/api/chart-data/
+curl http://127.0.0.1:8000/dashboard/api/chart-data/
 ```
 
 ### Update Metrics
 ```bash
-curl -X POST http://127.0.0.1:8000/api/update-metrics/ \
+curl -X POST http://127.0.0.1:8000/dashboard/api/update-metrics/ \
   -H "Content-Type: application/json" \
   -d '{"total_chats": 1500, "active_users": 400, "avg_response_time": 2.0, "satisfaction_rate": 95.0}'
 ```

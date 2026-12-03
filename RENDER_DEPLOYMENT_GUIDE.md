@@ -32,6 +32,7 @@ Steps:
 
 The blueprint already configures:
 
+- Python version: `3.12.2` (via `.python-version` and `PYTHON_VERSION`)
 - Build command:
   - pip install -r requirements.txt
   - python manage.py collectstatic --noinput
@@ -60,6 +61,7 @@ Set these in Render service settings:
 
 Required:
 
+- PYTHON_VERSION=3.12.2
 - DEBUG=False
 - SECRET_KEY=<strong random value>
 - DATABASE_URL=<postgres connection string>

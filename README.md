@@ -1,15 +1,14 @@
-# IntelliChat Admin Dashboard
+# IntelliChat
 
-A comprehensive Django-based admin dashboard for the IntelliChat system, providing real-time metrics, analytics, and system performance visualization.
+A Django-based web application combining the IntelliChat landing page, Gemini-powered student chatbot, and admin analytics dashboard.
 
 ## Features
 
-- **Real-time Metrics**: Display total chats, active users, average response time, and satisfaction rates
-- **Performance Analytics**: Visual charts showing common inquiries and response time trends
-- **Responsive Design**: Fully responsive UI that works on desktop, tablet, and mobile devices
-- **Modern UI Components**: Clean, professional interface with metrics cards and interactive charts
-- **Data Management**: Django admin interface for managing dashboard data
-- **RESTful API**: Built-in API endpoints for fetching and updating metrics
+- **Landing Page**: Public entry point and product overview (`/`)
+- **AI Student Chatbot**: Gemini-powered chatbot with student authentication, profiles, and notifications (`/chatbot/`)
+- **Admin Dashboard**: Real-time metrics, analytics charts, and document management (`/dashboard/`)
+- **Cloud Media Storage**: Cloudinary integration for profile pictures and uploaded documents
+- **Django Admin**: Built-in administration interface (`/admin/`)
 
 ## Live Deployment
 
@@ -18,33 +17,28 @@ The deployed IntelliChat website is available at [https://intellichat-main-ni7f.
 ## Project Structure
 
 ```
-admin-intellichat/
-├── manage.py              # Django management script
-├── requirements.txt       # Python dependencies
-├── db.sqlite3            # SQLite database
-├── admin_intellichat/    # Main project settings
-│   ├── settings.py       # Django settings
-│   ├── urls.py           # URL routing
-│   ├── wsgi.py           # WSGI configuration
-│   └── asgi.py           # ASGI configuration
-├── dashboard/            # Dashboard app
-│   ├── models.py         # Database models
-│   ├── views.py          # View logic
-│   ├── urls.py           # App URL routing
-│   ├── admin.py          # Django admin configuration
-│   ├── apps.py           # App configuration
-│   └── tests.py          # Test cases
-├── templates/
+IntelliChat/
+├── manage.py                     # Django management script
+├── requirements.txt              # Python dependencies
+├── .python-version               # Python version for Render (3.12.2)
+├── runtime.txt                   # Legacy Python version file
+├── render.yaml                   # Render Blueprint deployment config
+├── intellichat/                  # Main project settings & URLs
+│   ├── settings.py               # Django settings
+│   ├── urls.py                   # Root URL routing
+│   ├── wsgi.py                   # WSGI configuration
+│   └── asgi.py                   # ASGI configuration
+├── landing/                      # Landing page app
+├── chatbot/                      # AI chatbot & student auth app
+├── dashboard/                    # Admin dashboard app
+├── templates/                    # Shared & app HTML templates
+│   ├── landing/
+│   ├── chatbot/
 │   └── dashboard/
-│       ├── base.html            # Base template
-│       ├── index.html           # Dashboard main page
-│       ├── header.html          # Header component
-│       └── sidebar.html         # Sidebar navigation
-└── static/
+└── static/                       # Static assets (served via WhiteNoise)
     ├── css/
-    │   └── style.css           # Main stylesheet
+    ├── images/
     └── js/
-        └── dashboard.js        # JavaScript functionality
 ```
 
 ## Installation & Setup
@@ -144,11 +138,13 @@ The application will be available at `http://127.0.0.1:8000/`
 
 ## Available Routes
 
-- `/` - Main dashboard
+- `/` - Landing page
+- `/chatbot/` - Student chatbot & authentication (`/chatbot/login/`)
+- `/dashboard/` - Admin dashboard
 - `/admin/` - Django admin panel
-- `/api/chart-data/` - Chart data API endpoint
-- `/api/inquiries-data/` - Inquiries data API endpoint
-- `/api/update-metrics/` - Update metrics API endpoint
+- `/dashboard/api/chart-data/` - Chart data API endpoint
+- `/dashboard/api/inquiries-data/` - Inquiries data API endpoint
+- `/dashboard/api/update-metrics/` - Update metrics API endpoint
 
 ## API Endpoints
 
@@ -244,7 +240,7 @@ The dashboard uses Chart.js for data visualization:
 Run tests with:
 
 ```bash
-python manage.py test dashboard
+python manage.py test
 ```
 
 ## Render Deployment
@@ -294,7 +290,6 @@ python manage.py collectstatic --noinput
 - Real-time WebSocket updates for live metrics
 - Advanced filtering and date range selection
 - Export analytics to CSV/PDF
-- User authentication and permissions
 - Multiple dashboard views and customization
 - Integration with external analytics services
 
