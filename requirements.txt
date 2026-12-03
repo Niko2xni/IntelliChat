@@ -1,6 +1,6 @@
 # Core framework
-Django==4.2.8
-Pillow==10.1.0
+Django>=5.2,<5.3
+Pillow>=11.1.0,<13.0
 
 # Chatbot and AI integration
 google-genai==1.70.0

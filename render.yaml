@@ -10,6 +10,8 @@ services:
     startCommand: gunicorn intellichat.wsgi:application --bind 0.0.0.0:$PORT --workers 3 --timeout 120 --log-file -
     healthCheckPath: /chatbot/login/
     envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.2"
       - key: DEBUG
         value: "False"
       - key: SECRET_KEY
